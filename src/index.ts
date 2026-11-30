@@ -23,7 +23,7 @@ app.get("/oembed", async (c) => {
   }
   try {
     const embed = await resolveYouTubeEmbed(c.env, parsed);
-    return c.json(embedToOEmbed(embed, target));
+    return c.json(embedToOEmbed(embed, target, siteOrigin(c)));
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to resolve embed";
     return c.json({ error: message }, 502);
@@ -57,7 +57,7 @@ app.get("/*", async (c) => {
   try {
     const embed = await resolveYouTubeEmbed(c.env, parsed);
     if (wantsJson(c.req.header("Accept"))) {
-      return c.json(embedToOEmbed(embed, youtubeUrl));
+      return c.json(embedToOEmbed(embed, youtubeUrl, siteOrigin(c)));
     }
     return c.html(renderEmbedPage(embed, siteOrigin(c)), 200, {
       "Cache-Control": "public, max-age=60, stale-while-revalidate=120",

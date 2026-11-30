@@ -172,9 +172,9 @@ export function renderLandingPage(): string {
     <h1>Fix<span>YouTube</span></h1>
     <p>Better YouTube link previews for Discord, iMessage, Telegram, Slack, and other apps - inspired by <a href="https://github.com/FxEmbed/FxEmbed">FxEmbed</a>.</p>
     <h2>How to use</h2>
-    <p>Replace <code>youtube.com</code> with <code>fixyoutube.com</code> in any link:</p>
+    <p>Replace <code>youtube.com</code> with your Worker hostname in any link:</p>
     <pre>https://www.youtube.com/watch?v=dQw4w9WgXcQ
-→ https://fixyoutube.com/watch?v=dQw4w9WgXcQ</pre>
+→ https://&lt;your-worker&gt;.workers.dev/watch?v=dQw4w9WgXcQ</pre>
     <p>Works with Shorts, community posts, channels, and playlists too.</p>
     <h2>Supported</h2>
     <ul>
@@ -191,7 +191,7 @@ export function renderLandingPage(): string {
 </html>`;
 }
 
-export function embedToOEmbed(embed: YouTubeEmbed, requestUrl: string) {
+export function embedToOEmbed(embed: YouTubeEmbed, requestUrl: string, providerUrl: string) {
   const width = embed.videoWidth || 1280;
   const height = embed.videoHeight || 720;
   const html = embed.videoUrl
@@ -205,7 +205,7 @@ export function embedToOEmbed(embed: YouTubeEmbed, requestUrl: string) {
     author_name: embed.author,
     author_url: embed.authorUrl,
     provider_name: "FixYouTube",
-    provider_url: "https://fixyoutube.com",
+    provider_url: providerUrl,
     thumbnail_url: embed.thumbnail,
     thumbnail_width: width,
     thumbnail_height: height,

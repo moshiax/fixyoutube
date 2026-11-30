@@ -14,7 +14,7 @@ describe("renderEmbedPage meta tags", () => {
         likes: "19000000",
         thumbnail: "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
       },
-      "https://fixyoutube.com"
+      "https://worker.example.workers.dev"
     );
 
     const match = html.match(/<meta property="og:description" content="([^"]*)">/);

@@ -1,43 +1,33 @@
 # FixYouTube
 
-Better YouTube embeds for Discord, Telegram, Slack, and other platforms - inspired by [FxEmbed](https://github.com/FxEmbed/FxEmbed).
+Better YouTube embeds for Discord, Telegram, Slack, and other platforms, inspired by [FxEmbed](https://github.com/FxEmbed/FxEmbed).
 
-Replace `youtube.com` with `fixyoutube.com` in any link. Bots get rich previews with video, stats, images, and polls. Humans are redirected to YouTube.
+[![Deploy to Cloudflare Workers](https://deploy.workers.cloudflare.com/button?projectName=FixYouTube)](https://deploy.workers.cloudflare.com/?url=https://github.com/moshiax/fixyoutube)
 
-Works with Discord, Telegram, Slack, **iMessage**, and other apps that read Open Graph tags.
+Replace `youtube.com` with your Worker hostname in a link. Social bots get rich previews with video details, statistics, images, and polls; people are redirected to YouTube.
 
-**Live site:** [fixyoutube.com](https://fixyoutube.com)
+Works with Discord, Telegram, Slack, iMessage, and other apps that read Open Graph tags.
 
 ## Usage
 
 ```text
 https://www.youtube.com/watch?v=dQw4w9WgXcQ
-→ https://fixyoutube.com/watch?v=dQw4w9WgXcQ
+→ https://<your-worker>.workers.dev/watch?v=dQw4w9WgXcQ
 ```
 
 Supported links:
 
 - Videos (`/watch?v=...`, `youtu.be/...`)
 - Shorts (`/shorts/...`)
-- Community posts (`/post/...`) including polls
+- Community posts (`/post/...`), including polls
 - Channels (`/@handle`, `/channel/...`)
 - Playlists (`/playlist?list=...`)
 
 Embeds include view/like/comment counts and publish date when YouTube exposes them.
 
-## API
+### Deploy from a local clone
 
 ```bash
-curl "https://fixyoutube.com/oembed?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-```
-
-## Self-hosting
-
-FixYouTube is a Node.js app built with [Hono](https://hono.dev).
-
-```bash
-git clone https://github.com/OBLIVIONck/fixyoutube.git
-cd fixyoutube
 npm install
 npm run dev
 ```
@@ -45,21 +35,25 @@ npm run dev
 Production:
 
 ```bash
-npm start
+npm run deploy
 ```
 
-Or with Docker:
+To run the optional Node.js server locally, use `npm run dev:node`.
+
+`INNERTUBE_CLIENT_VERSION` can be set in `wrangler.toml` under `[vars]` or in your local `.dev.vars` file.
+
+## API
 
 ```bash
-docker compose up -d --build
+curl "https://<your-worker>/oembed?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 ```
 
-Optional environment variables:
+## How it works
 
-- `PORT` - listen port (default `8787`)
-- `INNERTUBE_CLIENT_VERSION` - InnerTube client version string
-
-Point your domain at the server (reverse proxy to `PORT`) to use your own hostname.
+- Hono handles requests on Cloudflare Workers.
+- Bot user agents receive Open Graph and Twitter Card HTML; browsers are redirected to YouTube.
+- YouTube InnerTube supplies video metadata, with page and oEmbed fallbacks.
+- Community posts, images, and polls are parsed from YouTube pages.
 
 ## Contributing
 
@@ -69,14 +63,6 @@ Issues and pull requests are welcome. Please open an issue first for large chang
 npm test
 npm run check
 ```
-
-## How it works
-
-- [Hono](https://hono.dev) HTTP router on Node.js
-- Bot user-agents get Open Graph / Twitter Card HTML
-- [InnerTube](https://wiki.archiveteam.org/index.php/YouTube) for video metadata
-- Page parsing for community posts, images, and polls
-- Everyone else gets a redirect to YouTube
 
 ## License
 

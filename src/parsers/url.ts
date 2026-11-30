@@ -135,9 +135,6 @@ export function parseYouTubeInput(input: string): ParsedYouTubeUrl | null {
     if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com") {
       return parseYouTubePath(url.pathname, url.search);
     }
-    if (host === "fixyoutube.com") {
-      return parseYouTubePath(url.pathname, url.search);
-    }
   } catch {
     return null;
   }

@@ -4,8 +4,10 @@
   "description": "Rich YouTube embeds for Discord, Telegram, and more - videos, Shorts, community posts, and polls",
   "type": "module",
   "scripts": {
-    "dev": "tsx src/node.ts",
+    "dev": "wrangler dev",
+    "dev:node": "tsx src/node.ts",
     "start": "tsx src/node.ts",
+    "deploy": "wrangler deploy",
     "check": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -13,7 +15,8 @@
     "youtube",
     "embed",
     "discord",
-    "oembed"
+    "oembed",
+    "cloudflare-workers"
   ],
   "author": "OBLIVIONck",
   "license": "MIT",
@@ -23,8 +26,10 @@
     "tsx": "^4.21.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260228.0",
     "@types/node": "^25.3.3",
     "typescript": "^5.9.3",
-    "vitest": "^4.0.18"
+    "vitest": "^4.0.18",
+    "wrangler": "^4.69.0"
   }
 }

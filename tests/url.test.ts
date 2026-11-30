@@ -27,8 +27,8 @@ describe("parseYouTubeInput", () => {
     expect(parsed?.videoId).toBe("dQw4w9WgXcQ");
   });
 
-  it("parses fixyoutube links", () => {
-    const parsed = parseYouTubeInput("https://fixyoutube.com/watch?v=dQw4w9WgXcQ");
+  it("parses YouTube links", () => {
+    const parsed = parseYouTubeInput("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
     expect(parsed?.videoId).toBe("dQw4w9WgXcQ");
   });
 });
