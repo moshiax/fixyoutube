@@ -20,6 +20,15 @@ export function parseYouTubePath(pathname: string, search: string): ParsedYouTub
     return null;
   }
 
+  const directVideo = path.match(/^\/([\w-]{11})$/);
+  if (directVideo) {
+    return {
+      kind: "video",
+      videoId: directVideo[1],
+      canonicalPath: `/watch?v=${directVideo[1]}`,
+    };
+  }
+
   const shorts = path.match(/^\/shorts\/([\w-]{11})$/);
   if (shorts) {
     return {
